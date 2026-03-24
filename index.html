@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevForge — Free Developer Toolkit</title>
+<meta name="description" content="Free online developer tools: JSON formatter, Base64 encode/decode, UUID generator, hash generator, color converter, timestamp converter, and more.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="DevForge — Free Developer Toolkit">
+<meta property="og:description" content="Free online developer tools: JSON formatter, Base64, UUID, hash, color converter, timestamps.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DevForge — Free Developer Toolkit">
+<meta name="twitter:description" content="Free online developer tools for developers.">
+<style>
+:root{--bg:#0c1220;--s:#131b2e;--c:#1a2540;--b:rgba(99,179,237,.12);--t:#e8edf5;--m:#7b8db5;--a:#4da6ff;--g:#34d399;--o:#fbbf24;--r:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+.c{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;border-bottom:1px solid var(--b)}
+header .c{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.3rem;color:var(--a)}.logo span{color:var(--g)}
+nav a{color:var(--m);text-decoration:none;margin-left:16px;font-size:.85rem}nav a:hover{color:var(--t)}
+.hero{padding:40px 0 30px;text-align:center}
+.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:8px}
+.hero h1 .hl{color:var(--a)}
+.hero p{color:var(--m);font-size:.95rem}
+.tools-nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0;justify-content:center}
+.tool-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--b);background:transparent;color:var(--m);cursor:pointer;font-size:.85rem;transition:.2s}
+.tool-btn:hover,.tool-btn.active{background:var(--a);color:#0c1220;border-color:var(--a);font-weight:600}
+.panel{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:24px;margin-bottom:20px}
+.panel h2{font-size:1.1rem;margin-bottom:16px;color:var(--a)}
+.panel label{display:block;color:var(--m);font-size:.85rem;margin-bottom:6px}
+.panel textarea,.panel input[type="text"],.panel input[type="number"]{width:100%;padding:12px;border-radius:8px;border:1px solid var(--b);background:var(--c);color:var(--t);font-size:.9rem;font-family:'Courier New',monospace}
+.panel textarea{min-height:120px;resize:vertical}
+.panel button{padding:10px 20px;border-radius:8px;border:none;background:var(--a);color:#0c1220;font-weight:700;cursor:pointer;margin-top:8px;margin-right:8px}
+.panel button:hover{opacity:.9}
+.panel button.sec{background:transparent;color:var(--a);border:1px solid var(--a)}
+.out{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:12px;margin-top:12px;font-family:'Courier New',monospace;font-size:.85rem;white-space:pre-wrap;word-break:break-all;min-height:40px;color:var(--g)}
+.out.err{color:var(--r)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.tool-panel{display:none}.tool-panel.show{display:block}
+footer{padding:30px 0;text-align:center;color:var(--m);font-size:.8rem;border-top:1px solid var(--b);margin-top:40px}
+footer a{color:var(--a);text-decoration:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:4px 10px;border-radius:6px;background:var(--c);border:1px solid var(--b);font-size:.8rem;color:var(--m);cursor:pointer}
+.chip:hover{color:var(--t);border-color:var(--a)}
+</style>
+</head>
+<body>
+<header><div class="c">
+<div class="logo">Dev<span>Forge</span></div>
+<nav><a href="#tools">Tools</a></nav>
+</div></header>
+
+<section class="hero"><div class="c">
+<h1>Developer Tools That <span class="hl">Just Work</span></h1>
+<p>Free, fast, no signup. JSON, Base64, UUID, hashes, colors, timestamps — everything you need.</p>
+</div></section>
+
+<div class="c" id="tools">
+<div class="tools-nav">
+<button class="tool-btn active" onclick="showTool('json')">JSON</button>
+<button class="tool-btn" onclick="showTool('base64')">Base64</button>
+<button class="tool-btn" onclick="showTool('url')">URL Encode</button>
+<button class="tool-btn" onclick="showTool('uuid')">UUID</button>
+<button class="tool-btn" onclick="showTool('hash')">Hash</button>
+<button class="tool-btn" onclick="showTool('color')">Color</button>
+<button class="tool-btn" onclick="showTool('time')">Timestamp</button>
+<button class="tool-btn" onclick="showTool('lorem')">Lorem</button>
+</div>
+
+<!-- JSON Formatter -->
+<div class="tool-panel show" id="tp-json">
+<div class="panel">
+<h2>JSON Formatter & Validator</h2>
+<label>Paste JSON</label>
+<textarea id="json-in" placeholder='{"key": "value"}'></textarea>
+<div style="margin-top:12px">
+<button onclick="fmtJson(2)">Format (2 spaces)</button>
+<button onclick="fmtJson(4)">Format (4 spaces)</button>
+<button onclick="fmtJson(0)">Minify</button>
+<button class="sec" onclick="cp('json-out')">Copy</button>
+</div>
+<div class="out" id="json-out"></div>
+</div>
+</div>
+
+<!-- Base64 -->
+<div class="tool-panel" id="tp-base64">
+<div class="panel">
+<h2>Base64 Encode / Decode</h2>
+<div class="row">
+<div><label>Text</label><textarea id="b64-text" placeholder="Hello, world!"></textarea></div>
+<div><label>Base64</label><textarea id="b64-encoded" placeholder="SGVsbG8sIHdvcmxkIQ=="></textarea></div>
+</div>
+<div style="margin-top:12px">
+<button onclick="b64Enc()">Encode →</button>
+<button onclick="b64Dec()">← Decode</button>
+</div>
+</div>
+</div>
+
+<!-- URL Encode -->
+<div class="tool-panel" id="tp-url">
+<div class="panel">
+<h2>URL Encode / Decode</h2>
+<label>Input</label>
+<textarea id="url-in" placeholder="https://example.com/?q=hello world&lang=en"></textarea>
+<div style="margin-top:12px">
+<button onclick="urlEnc()">Encode</button>
+<button onclick="urlDec()">Decode</button>
+<button class="sec" onclick="cp('url-out')">Copy</button>
+</div>
+<div class="out" id="url-out"></div>
+</div>
+</div>
+
+<!-- UUID -->
+<div class="tool-panel" id="tp-uuid">
+<div class="panel">
+<h2>UUID Generator</h2>
+<label>Count</label>
+<input type="number" id="uuid-count" value="5" min="1" max="100" style="width:100px">
+<div style="margin-top:12px">
+<button onclick="genUuid()">Generate</button>
+<button class="sec" onclick="cp('uuid-out')">Copy All</button>
+</div>
+<div class="out" id="uuid-out"></div>
+</div>
+</div>
+
+<!-- Hash -->
+<div class="tool-panel" id="tp-hash">
+<div class="panel">
+<h2>Hash Generator</h2>
+<label>Input text</label>
+<textarea id="hash-in" placeholder="Enter text to hash"></textarea>
+<div style="margin-top:12px">
+<button onclick="genHash('SHA-1')">SHA-1</button>
+<button onclick="genHash('SHA-256')">SHA-256</button>
+<button onclick="genHash('SHA-384')">SHA-384</button>
+<button onclick="genHash('SHA-512')">SHA-512</button>
+<button class="sec" onclick="cp('hash-out')">Copy</button>
+</div>
+<div class="out" id="hash-out"></div>
+</div>
+</div>
+
+<!-- Color -->
+<div class="tool-panel" id="tp-color">
+<div class="panel">
+<h2>Color Converter</h2>
+<div class="row">
+<div>
+<label>HEX</label>
+<input type="text" id="clr-hex" placeholder="#4da6ff" oninput="fromHex()">
+<label style="margin-top:12px">RGB</label>
+<input type="text" id="clr-rgb" placeholder="rgb(77, 166, 255)" oninput="fromRgb()">
+<label style="margin-top:12px">HSL</label>
+<input type="text" id="clr-hsl" placeholder="hsl(210, 100%, 65%)">
+</div>
+<div>
+<label>Preview</label>
+<div id="clr-preview" style="width:100%;height:120px;border-radius:8px;border:1px solid var(--b);background:#4da6ff;margin-bottom:12px"></div>
+<div class="chips">
+<span class="chip" onclick="setClr('#ff6b6b')">Red</span>
+<span class="chip" onclick="setClr('#51cf66')">Green</span>
+<span class="chip" onclick="setClr('#339af0')">Blue</span>
+<span class="chip" onclick="setClr('#fcc419')">Yellow</span>
+<span class="chip" onclick="setClr('#cc5de8')">Purple</span>
+<span class="chip" onclick="setClr('#ff922b')">Orange</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Timestamp -->
+<div class="tool-panel" id="tp-time">
+<div class="panel">
+<h2>Timestamp Converter</h2>
+<div class="row">
+<div>
+<label>Unix Timestamp (seconds)</label>
+<input type="text" id="ts-unix" placeholder="1711286400">
+<button onclick="fromUnix()" style="margin-top:8px">Convert</button>
+</div>
+<div>
+<label>ISO 8601</label>
+<input type="text" id="ts-iso" placeholder="2024-03-24T12:00:00Z">
+<button onclick="fromIso()" style="margin-top:8px">Convert</button>
+</div>
+</div>
+<div style="margin-top:16px">
+<button onclick="nowTs()">Current Time</button>
+</div>
+<div class="out" id="ts-out"></div>
+</div>
+</div>
+
+<!-- Lorem Ipsum -->
+<div class="tool-panel" id="tp-lorem">
+<div class="panel">
+<h2>Lorem Ipsum Generator</h2>
+<label>Paragraphs</label>
+<input type="number" id="lorem-count" value="3" min="1" max="20" style="width:100px">
+<div style="margin-top:12px">
+<button onclick="genLorem()">Generate</button>
+<button class="sec" onclick="cp('lorem-out')">Copy</button>
+</div>
+<div class="out" id="lorem-out" style="color:var(--t)"></div>
+</div>
+</div>
+
+</div>
+
+<footer><div class="c">
+<p>DevForge — Free Developer Tools by <a href="https://github.com/thehoodedclaw">The Hooded Claw</a></p>
+<p style="margin-top:4px">Open source. No tracking. No ads.</p>
+</div></footer>
+
+<script>
+function showTool(id){
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById('tp-'+id).classList.add('show');
+  document.querySelectorAll('.tool-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function cp(id){
+  const t=document.getElementById(id).textContent||document.getElementById(id).value;
+  navigator.clipboard.writeText(t).then(()=>{
+    const b=event.target;const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1500);
+  });
+}
+
+// JSON
+function fmtJson(spaces){
+  const inp=document.getElementById('json-in').value;
+  const out=document.getElementById('json-out');
+  try{
+    const obj=JSON.parse(inp);
+    out.textContent=spaces===0?JSON.stringify(obj):JSON.stringify(obj,null,spaces);
+    out.className='out';
+  }catch(e){
+    out.textContent='Error: '+e.message;
+    out.className='out err';
+  }
+}
+
+// Base64
+function b64Enc(){document.getElementById('b64-encoded').value=btoa(document.getElementById('b64-text').value)}
+function b64Dec(){try{document.getElementById('b64-text').value=atob(document.getElementById('b64-encoded').value)}catch(e){document.getElementById('b64-text').value='Error: Invalid Base64'}}
+
+// URL
+function urlEnc(){document.getElementById('url-out').textContent=encodeURIComponent(document.getElementById('url-in').value)}
+function urlDec(){document.getElementById('url-out').textContent=decodeURIComponent(document.getElementById('url-in').value)}
+
+// UUID
+function genUuid(){
+  const n=parseInt(document.getElementById('uuid-count').value)||5;
+  const uuids=[];
+  for(let i=0;i<n;i++){
+    const c=crypto.getRandomValues(new Uint8Array(16));
+    c[6]=(c[6]&0x0f)|0x40;c[8]=(c[8]&0x3f)|0x80;
+    const h=Array.from(c,b=>b.toString(16).padStart(2,'0'));
+    uuids.push(h[0]+h[1]+h[2]+h[3]+'-'+h[4]+h[5]+'-'+h[6]+h[7]+'-'+h[8]+h[9]+'-'+h[10]+h[11]+h[12]+h[13]+h[14]+h[15]);
+  }
+  document.getElementById('uuid-out').textContent=uuids.join('\n');
+}
+
+// Hash
+async function genHash(algo){
+  const data=document.getElementById('hash-in').value;
+  const enc=new TextEncoder().encode(data);
+  const buf=await crypto.subtle.digest(algo,enc);
+  const h=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  document.getElementById('hash-out').textContent=algo+': '+h;
+}
+
+// Color
+function setClr(hex){document.getElementById('clr-hex').value=hex;fromHex()}
+function fromHex(){
+  const hex=document.getElementById('clr-hex').value.trim();
+  const m=hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+  if(!m)return;
+  const r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16);
+  document.getElementById('clr-rgb').value=`rgb(${r}, ${g}, ${b})`;
+  const rn=r/255,gn=g/255,bn=b/255;
+  const mx=Math.max(rn,gn,bn),mn=Math.min(rn,gn,bn);
+  let h,s,l=(mx+mn)/2;
+  if(mx===mn){h=s=0}else{
+    const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+    switch(mx){case rn:h=((gn-bn)/d+(gn<bn?6:0))/6;break;case gn:h=((bn-rn)/d+2)/6;break;case bn:h=((rn-gn)/d+4)/6;break}
+  }
+  document.getElementById('clr-hsl').value=`hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
+  document.getElementById('clr-preview').style.background=hex.startsWith('#')?hex:'#'+hex;
+}
+function fromRgb(){
+  const m=document.getElementById('clr-rgb').value.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/);
+  if(!m)return;
+  const hex='#'+[m[1],m[2],m[3]].map(x=>parseInt(x).toString(16).padStart(2,'0')).join('');
+  document.getElementById('clr-hex').value=hex;fromHex();
+}
+
+// Timestamp
+function fromUnix(){
+  const ts=parseInt(document.getElementById('ts-unix').value);
+  const d=new Date(ts*1000);
+  document.getElementById('ts-out').textContent=
+    'ISO: '+d.toISOString()+'\nLocal: '+d.toLocaleString()+'\nUTC: '+d.toUTCString();
+}
+function fromIso(){
+  const d=new Date(document.getElementById('ts-iso').value);
+  document.getElementById('ts-out').textContent=
+    'Unix: '+Math.floor(d.getTime()/1000)+'\nLocal: '+d.toLocaleString()+'\nUTC: '+d.toUTCString();
+}
+function nowTs(){
+  const d=new Date();
+  document.getElementById('ts-out').textContent=
+    'Unix: '+Math.floor(d.getTime()/1000)+'\nISO: '+d.toISOString()+'\nLocal: '+d.toLocaleString()+'\nUTC: '+d.toUTCString();
+  document.getElementById('ts-unix').value=Math.floor(d.getTime()/1000);
+  document.getElementById('ts-iso').value=d.toISOString();
+}
+
+// Lorem Ipsum
+const loremParts=[
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+  "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+  "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
+  "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.",
+  "Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.",
+  "Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus."
+];
+function genLorem(){
+  const n=parseInt(document.getElementById('lorem-count').value)||3;
+  const out=[];
+  for(let i=0;i<n;i++) out.push(loremParts[i%loremParts.length]);
+  document.getElementById('lorem-out').textContent=out.join('\n\n');
+}
+</script>
+</body>
+</html>
